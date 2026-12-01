@@ -96,7 +96,6 @@
 
     .hero-section {
       position: relative;
-
       background:
         linear-gradient(
           to bottom,
@@ -181,7 +180,7 @@
       line-height: 1.5;
     }
 
-    /* BADGE GENERATOR */
+    /* BADGE DOWNLOAD BOX */
 
     .badge-generator-box {
       background: rgba(11,24,41,0.90);
@@ -196,25 +195,8 @@
 
     .badge-generator-box h2 {
       font-size: 18px;
-      margin-bottom: 6px;
+      margin-bottom: 18px;
       color: var(--apex-mint);
-    }
-
-    .badge-generator-box p {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-    }
-
-    #badgeCanvas {
-      display: block;
-      width: 100%;
-      max-width: 270px;
-      height: auto;
-      margin: 0 auto 18px;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.15);
     }
 
     .download-btn {
@@ -243,13 +225,6 @@
     .download-btn:disabled {
       opacity: 0.6;
       cursor: wait;
-    }
-
-    #qrcode {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      visibility: hidden;
     }
 
     .status-message {
@@ -369,10 +344,6 @@
         font-size: 17px;
       }
 
-      #badgeCanvas {
-        max-width: 100%;
-      }
-
       footer {
         justify-content: center;
         text-align: center;
@@ -382,7 +353,6 @@
         font-size: 19px;
       }
     }
-
   </style>
 </head>
 
@@ -474,30 +444,29 @@
         </div>
 
         <div class="privacy-note">
-          No personal information required. Your unique entry pass with an encrypted QR Code is generated automatically on the right.
+          No personal information required. Your unique entry pass with an encrypted QR Code is generated automatically.
         </div>
 
       </div>
 
 
-      <!-- BADGE GENERATOR -->
+      <!-- BADGE DOWNLOAD ONLY -->
 
       <div class="badge-generator-box">
 
-        <h2>Your Instant Participant Badge</h2>
+        <h2>Download Your Participant Badge</h2>
 
-        <p>
-          Unique QR Code generated automatically for you
-        </p>
-
-        <canvas id="badgeCanvas"></canvas>
-
-        <button class="download-btn" id="downloadBtn" type="button" disabled>
-          Preparing your badge...
+        <button class="download-btn"
+                id="downloadBtn"
+                type="button"
+                disabled>
+          Preparing your PDF badge...
         </button>
 
-        <div class="status-message" id="statusMessage" aria-live="polite">
-          Please wait while your badge is being prepared.
+        <div class="status-message"
+             id="statusMessage"
+             aria-live="polite">
+          Please wait while your download is being prepared.
         </div>
 
       </div>
@@ -523,14 +492,13 @@
   </footer>
 
 
-  <!-- HIDDEN QR CONTAINER -->
-
-  <div id="qrcode"></div>
-
-
   <!-- QR CODE LIBRARY -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- PDF LIBRARY -->
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 
   <!-- BADGE GENERATION SCRIPT -->
@@ -539,69 +507,46 @@
 
     document.addEventListener("DOMContentLoaded", async function () {
 
-      const canvas = document.getElementById("badgeCanvas");
-      const ctx = canvas.getContext("2d");
-
-      const qrContainer = document.getElementById("qrcode");
-
       const downloadBtn = document.getElementById("downloadBtn");
-
       const statusMessage = document.getElementById("statusMessage");
 
-      let badgeReady = false;
+      // Hidden QR container. It is never displayed to visitors.
+
+      const qrContainer = document.createElement("div");
+
+      qrContainer.style.position = "fixed";
+      qrContainer.style.left = "-10000px";
+      qrContainer.style.top = "0";
+
+      document.body.appendChild(qrContainer);
 
 
-      // Generate a unique ID
+      // Generate a unique participant code
 
       const randomPart = Math.random()
         .toString(36)
-        .substring(2, 6)
+        .substring(2, 7)
         .toUpperCase();
 
       const timePart = Date.now()
         .toString(36)
-        .slice(-3)
+        .slice(-4)
         .toUpperCase();
 
       const uniqueId = `APEX26-${randomPart}${timePart}`;
 
-
-      // Load image safely
-
-      function loadImage(src) {
-
-        return new Promise((resolve, reject) => {
-
-          const img = new Image();
-
-          img.onload = function () {
-            resolve(img);
-          };
-
-          img.onerror = function () {
-            reject(new Error("Image not found: " + src));
-          };
-
-          img.src = src;
-
-          if (img.complete && img.naturalWidth > 0) {
-            resolve(img);
-          }
-
-        });
-
-      }
+      let badgeReady = false;
 
 
       // Wait for QR Code canvas
 
-      function waitForQRCanvas() {
+      function waitForQrCanvas() {
 
         return new Promise((resolve, reject) => {
 
           let attempts = 0;
 
-          function checkQR() {
+          const check = () => {
 
             const qrCanvas = qrContainer.querySelector("canvas");
 
@@ -610,18 +555,16 @@
               return;
             }
 
-            attempts++;
-
-            if (attempts >= 100) {
-              reject(new Error("QR Code generation timed out."));
+            if (++attempts > 120) {
+              reject(new Error("QR code generation timed out."));
               return;
             }
 
-            requestAnimationFrame(checkQR);
+            requestAnimationFrame(check);
 
-          }
+          };
 
-          checkQR();
+          check();
 
         });
 
@@ -630,10 +573,14 @@
 
       try {
 
-        // Check QR library
+        // Check libraries
 
         if (typeof QRCode === "undefined") {
-          throw new Error("QR Code library failed to load.");
+          throw new Error("QR code library could not be loaded.");
+        }
+
+        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+          throw new Error("PDF library could not be loaded.");
         }
 
 
@@ -643,8 +590,8 @@
 
           text: uniqueId,
 
-          width: 480,
-          height: 480,
+          width: 600,
+          height: 600,
 
           colorDark: "#0b1829",
           colorLight: "#ffffff",
@@ -654,121 +601,145 @@
         });
 
 
-        // Load template and wait for QR
-
-        const [templateImg, qrCanvas] = await Promise.all([
-
-          loadImage("PEX.jpg"),
-
-          waitForQRCanvas()
-
-        ]);
-
-
-        // Set badge canvas size
-
-        canvas.width = templateImg.naturalWidth;
-        canvas.height = templateImg.naturalHeight;
-
-
-        // Draw badge template
-
-        ctx.drawImage(
-          templateImg,
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
-
-
-        // QR position
-
-        const qrSize = Math.round(canvas.width * 0.325);
-
-        const qrX = Math.round((canvas.width - qrSize) / 2);
-
-        const qrY = Math.round(canvas.height * 0.62);
-
-
-        // Draw QR Code directly from its canvas
-
-        ctx.drawImage(
-          qrCanvas,
-          qrX,
-          qrY,
-          qrSize,
-          qrSize
-        );
-
-
-        // Draw unique ID
-
-        ctx.fillStyle = "#ffffff";
-
-        ctx.font = `bold ${Math.round(canvas.width * 0.033)}px monospace`;
-
-        ctx.textAlign = "center";
-
-        ctx.textBaseline = "alphabetic";
-
-        ctx.fillText(
-          uniqueId,
-          canvas.width / 2,
-          qrY + qrSize + Math.round(canvas.height * 0.075)
-        );
-
-
-        // Mark badge ready
+        await waitForQrCanvas();
 
         badgeReady = true;
 
         downloadBtn.disabled = false;
 
-        downloadBtn.textContent = "Download Badge (PNG)";
+        downloadBtn.textContent = "Download Your Badge (PDF)";
 
-        statusMessage.textContent = "Your badge is ready!";
+        statusMessage.textContent = "Your participant badge is ready.";
 
 
       } catch (error) {
 
-        console.error("Badge generation error:", error);
+        console.error("Badge preparation error:", error);
+
+        downloadBtn.textContent = "Unable to prepare badge";
 
         statusMessage.textContent =
-          "Unable to prepare the badge. Please refresh the page.";
-
-        downloadBtn.textContent = "Try refreshing the page";
+          "Please refresh the page and try again.";
 
       }
 
 
-      // Download badge
+      // DOWNLOAD PDF
 
-      downloadBtn.addEventListener("click", function () {
+      downloadBtn.addEventListener("click", async function () {
 
-        if (!badgeReady) {
-          return;
-        }
+        if (!badgeReady) return;
+
+        downloadBtn.disabled = true;
+
+        downloadBtn.textContent = "Preparing PDF...";
+
+        statusMessage.textContent =
+          "Please wait while your PDF is being created.";
+
 
         try {
 
+          // Load original PDF badge template
+
+          const response = await fetch("badge%20apex.pdf");
+
+          if (!response.ok) {
+            throw new Error(
+              "Could not load badge apex.pdf. Check that it is uploaded beside index.html."
+            );
+          }
+
+          const templateBytes = await response.arrayBuffer();
+
+          const pdfDoc = await PDFLib.PDFDocument.load(templateBytes);
+
+          const page = pdfDoc.getPages()[0];
+
+          const pageSize = page.getSize();
+
+
+          // Get QR Code image
+
+          const qrCanvas = qrContainer.querySelector("canvas");
+
+          const qrDataUrl = qrCanvas.toDataURL("image/png");
+
+          const qrImageBytes = await fetch(qrDataUrl)
+            .then(response => response.arrayBuffer());
+
+          const qrImage = await pdfDoc.embedPng(qrImageBytes);
+
+
+          // QR position in the original badge PDF
+
+          const qrBox = {
+            x: 145.5,
+            y: pageSize.height - 334,
+            width: 128.5,
+            height: 128.5
+          };
+
+
+          // Insert QR Code into the empty square
+
+          page.drawImage(qrImage, {
+
+            x: qrBox.x + 2,
+            y: qrBox.y + 2,
+
+            width: qrBox.width - 4,
+            height: qrBox.height - 4
+
+          });
+
+
+          // Save final PDF
+
+          const finalPdfBytes = await pdfDoc.save();
+
+          const blob = new Blob(
+            [finalPdfBytes],
+            { type: "application/pdf" }
+          );
+
+          const url = URL.createObjectURL(blob);
+
+
+          // Download PDF file
+
           const link = document.createElement("a");
 
-          link.download = `APEX-2026-Badge-${uniqueId}.png`;
+          link.href = url;
 
-          link.href = canvas.toDataURL("image/png");
+          link.download = `APEX-2026-Badge-${uniqueId}.pdf`;
 
           document.body.appendChild(link);
 
           link.click();
 
-          document.body.removeChild(link);
+          link.remove();
+
+          URL.revokeObjectURL(url);
+
+
+          statusMessage.textContent =
+            "Your PDF badge has been downloaded successfully.";
+
 
         } catch (error) {
 
-          console.error("Download error:", error);
+          console.error("PDF download error:", error);
 
-          alert("Unable to download your badge. Please try again.");
+          statusMessage.textContent =
+            error.message ||
+            "Unable to download the PDF. Please try again.";
+
+        } finally {
+
+          downloadBtn.disabled = false;
+
+          downloadBtn.textContent = "Download Your Badge (PDF)";
 
         }
 
