@@ -2,752 +2,1026 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>APEX 2026 | Alliance for Progress, Experience & X-change</title>
+<title>APEX 2026 | Participant Registration</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --navy-dark: #0b1829;
-      --apex-green: #14965b;
-      --apex-green-hover: #0f7a49;
-      --apex-mint: #10b981;
-      --text-light: #ffffff;
-    }
+<style>
+:root {
+  --navy-dark: #0b1829;
+  --apex-green: #14965b;
+  --apex-hover: #0f7a49;
+  --apex-mint: #10b981;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: 'Montserrat', 'Cairo', sans-serif;
-      background: var(--navy-dark);
-      color: var(--text-light);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--navy-dark);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-    /* HEADER */
+/* HEADER */
 
-    header {
-      background: var(--navy-dark);
-      padding: 2px 3%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid rgba(20,150,91,0.3);
-      gap: 20px;
-    }
+header {
+  background: var(--navy-dark);
+  padding: 2px 3%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(20,150,91,.3);
+  gap: 20px;
+}
 
-    .brand-apex img {
-      height: 180px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
+.brand-apex img {
+  height: 180px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
 
-    .partners {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
+.partners {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
 
-    .partner-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
+.partner-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
 
-    .partner-box .label-ar {
-      font-family: 'Cairo', sans-serif;
-      font-size: 11px;
-      color: #cbd5e1;
-      line-height: 1.3;
-    }
+.label-ar {
+  font-family: Cairo, sans-serif;
+  font-size: 11px;
+  color: #cbd5e1;
+}
 
-    .partner-box .label-en {
-      font-size: 10px;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
+.label-en {
+  font-size: 10px;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
 
-    .partner-box img {
-      height: 95px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
+.partner-box img {
+  height: 95px;
+  width: auto;
+  object-fit: contain;
+}
 
-    .divider {
-      width: 1.5px;
-      height: 55px;
-      background: rgba(255,255,255,0.3);
-    }
+.divider {
+  width: 1.5px;
+  height: 55px;
+  background: rgba(255,255,255,.3);
+}
 
-    /* MARRAKECH HERO BACKGROUND */
+/* MAIN */
 
-    .hero-section {
-      position: relative;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(11,24,41,0.58),
-          rgba(11,24,41,0.90)
-        ),
-        url('marrakesh-bg.jpg') center center / cover no-repeat;
+.hero-section {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(11,24,41,.58),
+      rgba(11,24,41,.90)
+    ),
+    url('marrakesh-bg.jpg') center/cover no-repeat;
 
-      padding: 50px 5%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex: 1;
-      min-height: 650px;
-    }
+  padding: 50px 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 650px;
+}
 
-    .main-grid {
-      max-width: 1050px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 30px;
-      align-items: center;
-    }
+.main-grid {
+  max-width: 1050px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
 
-    /* EVENT CARD */
+/* EVENT INFORMATION */
 
-    .event-card {
-      background: var(--apex-green);
-      padding: 38px 32px;
-      border-radius: 6px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.35);
-    }
+.event-card {
+  background: var(--apex-green);
+  padding: 38px 32px;
+  border-radius: 6px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
 
-    .event-card h1 {
-      font-size: 34px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
+.event-card h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
 
-    .event-card .subtitle {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
+.subtitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
 
-    .event-card .series-name {
-      font-size: 14px;
-      opacity: 0.9;
-      margin-bottom: 26px;
-    }
+.series-name {
+  font-size: 14px;
+  opacity: .9;
+  margin-bottom: 26px;
+}
 
-    .event-details {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.25);
-      margin-bottom: 25px;
-    }
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  margin-bottom: 25px;
+}
 
-    .detail-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 600;
-    }
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
 
-    .detail-item svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
+.detail-item svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
 
-    .privacy-note {
-      background: rgba(11,24,41,0.22);
-      padding: 12px 15px;
-      border-radius: 6px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
+.privacy-note {
+  background: rgba(11,24,41,.22);
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
 
-    /* BADGE DOWNLOAD BOX */
+/* REGISTRATION FORM */
 
-    .badge-generator-box {
-      background: rgba(11,24,41,0.90);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 14px;
-      padding: 25px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
-    }
+.registration-box {
+  background: rgba(11,24,41,.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.45);
+}
 
-    .badge-generator-box h2 {
-      font-size: 18px;
-      margin-bottom: 18px;
-      color: var(--apex-mint);
-    }
+.registration-box h2 {
+  font-size: 21px;
+  color: var(--apex-mint);
+  margin-bottom: 6px;
+}
 
-    .download-btn {
-      width: 100%;
-      padding: 14px 20px;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      color: white;
-      background: var(--apex-green);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
+.registration-box .description {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
 
-    .download-btn:hover:not(:disabled) {
-      background: var(--apex-green-hover);
-      transform: translateY(-2px);
-    }
+.form-group {
+  margin-bottom: 15px;
+}
 
-    .download-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: #e2e8f0;
+}
 
-    .status-message {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 12px;
-      line-height: 1.5;
-    }
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background: #17283b;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 7px;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
 
-    /* FOOTER */
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--apex-mint);
+}
 
-    footer {
-      background: var(--navy-dark);
-      padding: 20px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 2px solid rgba(20,150,91,0.3);
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+.form-group input::placeholder {
+  color: #94a3b8;
+}
 
-    .footer-slogan .ar {
-      font-family: 'Cairo', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      display: block;
-    }
+.form-group select option {
+  background: #17283b;
+  color: white;
+}
 
-    .footer-slogan .en {
-      font-size: 14px;
-      color: #cbd5e1;
-    }
+.consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 18px 0;
+}
 
-    .hashtag {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
+.consent input {
+  margin-top: 3px;
+  accent-color: var(--apex-green);
+}
 
-    /* TABLET */
+.download-btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  color: white;
+  background: var(--apex-green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .25s;
+}
 
-    @media (max-width: 820px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-        max-width: 550px;
-      }
+.download-btn:hover:not(:disabled) {
+  background: var(--apex-hover);
+  transform: translateY(-2px);
+}
 
-      header, footer {
-        justify-content: center;
-        text-align: center;
-      }
+.download-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 
-      .brand-apex img {
-        height: 145px;
-      }
+.status-message {
+  font-size: 12px;
+  color: #cbd5e1;
+  margin-top: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
 
-      .partners {
-        gap: 25px;
-      }
+/* FOOTER */
 
-      .hero-section {
-        padding: 35px 5%;
-        min-height: auto;
-      }
-    }
+footer {
+  background: var(--navy-dark);
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid rgba(20,150,91,.3);
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    /* MOBILE */
+.footer-slogan .ar {
+  font-family: Cairo, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: block;
+}
 
-    @media (max-width: 480px) {
-      header {
-        padding: 12px;
-      }
+.footer-slogan .en {
+  font-size: 14px;
+  color: #cbd5e1;
+}
 
-      .brand-apex img {
-        height: 115px;
-        max-width: 100%;
-      }
+.hashtag {
+  font-size: 22px;
+  font-weight: 800;
+}
 
-      .partners {
-        gap: 15px;
-      }
+/* TABLET */
 
-      .partner-box img {
-        height: 72px;
-      }
+@media(max-width:820px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
 
-      .divider {
-        height: 45px;
-      }
+  header, footer {
+    justify-content: center;
+    text-align: center;
+  }
 
-      .hero-section {
-        padding: 25px 15px;
-      }
+  .brand-apex img {
+    height: 145px;
+  }
 
-      .event-card {
-        padding: 27px 21px;
-      }
+  .partners {
+    gap: 25px;
+  }
 
-      .event-card h1 {
-        font-size: 27px;
-      }
+  .hero-section {
+    padding: 35px 5%;
+    min-height: auto;
+  }
+}
 
-      .event-card .subtitle {
-        font-size: 14px;
-      }
+/* MOBILE */
 
-      .detail-item {
-        font-size: 13px;
-      }
+@media(max-width:480px) {
+  header {
+    padding: 12px;
+  }
 
-      .badge-generator-box {
-        padding: 20px;
-      }
+  .brand-apex img {
+    height: 115px;
+    max-width: 100%;
+  }
 
-      .badge-generator-box h2 {
-        font-size: 17px;
-      }
+  .partners {
+    gap: 15px;
+  }
 
-      footer {
-        justify-content: center;
-        text-align: center;
-      }
+  .partner-box img {
+    height: 72px;
+  }
 
-      .hashtag {
-        font-size: 19px;
-      }
-    }
-  </style>
+  .divider {
+    height: 45px;
+  }
+
+  .hero-section {
+    padding: 25px 15px;
+  }
+
+  .event-card {
+    padding: 27px 21px;
+  }
+
+  .event-card h1 {
+    font-size: 27px;
+  }
+
+  .event-card .subtitle {
+    font-size: 14px;
+  }
+
+  .detail-item {
+    font-size: 13px;
+  }
+
+  .registration-box {
+    padding: 21px;
+  }
+
+  footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hashtag {
+    font-size: 19px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<!-- HEADER -->
 
-  <header>
+<header>
 
-    <div class="brand-apex">
-      <img src="APEX (2).png"
-           alt="APEX - Alliance for Progress, Experience & X-change">
+  <div class="brand-apex">
+    <img src="APEX (2).png" alt="APEX">
+  </div>
+
+  <div class="partners">
+
+    <div class="partner-box">
+      <span class="label-ar">من تنظيم</span>
+      <span class="label-en">Organized by</span>
+      <img src="pixel club tech_art.png" alt="Pixel Club">
     </div>
 
-    <div class="partners">
+    <div class="divider"></div>
 
-      <div class="partner-box">
-        <span class="label-ar">من تنظيم</span>
-        <span class="label-en">Organized by</span>
-        <img src="pixel club tech_art.png"
-             alt="Pixel Club Tech-Art">
+    <div class="partner-box">
+      <span class="label-ar">بشراكة مع</span>
+      <span class="label-en">In partnership with</span>
+      <img src="association hilana.png" alt="Association Hilana">
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main class="hero-section">
+
+  <div class="main-grid">
+
+    <!-- EVENT INFORMATION -->
+
+    <div class="event-card">
+
+      <h1>Be Part of the Event</h1>
+
+      <div class="subtitle">
+        Register as a participant in the first edition
       </div>
 
-      <div class="divider"></div>
+      <div class="series-name">
+        Alliance for Progress, Experience & X-change
+      </div>
 
-      <div class="partner-box">
-        <span class="label-ar">بشراكة مع</span>
-        <span class="label-en">In partnership with</span>
-        <img src="association hilana.png"
-             alt="Association Hilana">
+      <div class="event-details">
+
+        <div class="detail-item">
+
+          <svg fill="none" stroke="currentColor"
+               stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18"
+                  rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+
+          <span>Wednesday, 23 December 2026</span>
+
+        </div>
+
+        <div class="detail-item">
+
+          <svg fill="none" stroke="currentColor"
+               stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+
+          <span>
+            Mohammed VI Administrative and Cultural Complex - Marrakesh
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="privacy-note">
+        Complete your registration to receive your personal APEX 2026 participant badge with a unique QR Code.
       </div>
 
     </div>
 
-  </header>
 
+    <!-- REGISTRATION FORM -->
 
-  <!-- MAIN SECTION -->
+    <div class="registration-box">
 
-  <main class="hero-section">
+      <h2>Participant Registration</h2>
 
-    <div class="main-grid">
+      <p class="description">
+        Please complete the form below to register for APEX 2026.
+      </p>
 
-      <!-- EVENT INFORMATION -->
+      <form id="registrationForm">
 
-      <div class="event-card">
-
-        <h1>Be Part of the Event</h1>
-
-        <div class="subtitle">
-          Register as a participant in the first edition
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            placeholder="Enter your first name"
+            maxlength="60"
+            autocomplete="given-name"
+            required>
         </div>
 
-        <div class="series-name">
-          Alliance for Progress, Experience & X-change
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            placeholder="Enter your last name"
+            maxlength="60"
+            autocomplete="family-name"
+            required>
         </div>
 
-        <div class="event-details">
-
-          <div class="detail-item">
-
-            <svg fill="none" stroke="currentColor"
-                 stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18"
-                    rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-
-            <span>Wednesday, 23 December 2026</span>
-
-          </div>
-
-          <div class="detail-item">
-
-            <svg fill="none" stroke="currentColor"
-                 stroke-width="2" viewBox="0 0 24 24">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-
-            <span>
-              Mohammed VI Administrative and Cultural Complex - Marrakesh
-            </span>
-
-          </div>
-
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            required>
         </div>
 
-        <div class="privacy-note">
-          No personal information required. Your unique entry pass with an encrypted QR Code is generated automatically.
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+212 ..."
+            maxlength="20"
+            autocomplete="tel"
+            required>
         </div>
 
-      </div>
+        <div class="form-group">
+          <label for="institution">University / Organization</label>
+          <input
+            type="text"
+            id="institution"
+            name="institution"
+            placeholder="Enter your institution"
+            maxlength="120">
+        </div>
 
+        <div class="form-group">
+          <label for="category">Participant Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select your category</option>
+            <option value="Student">Student</option>
+            <option value="Professional">Professional</option>
+            <option value="Guest">Guest</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-      <!-- BADGE DOWNLOAD ONLY -->
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span>
+            I agree to the collection and processing of my information
+            for APEX 2026 registration and event organization.
+          </span>
+        </label>
 
-      <div class="badge-generator-box">
+        <button
+          type="submit"
+          class="download-btn"
+          id="submitBtn">
 
-        <h2>Download Your Participant Badge</h2>
+          Register & Download Badge
 
-        <button class="download-btn"
-                id="downloadBtn"
-                type="button"
-                disabled>
-          Preparing your PDF badge...
         </button>
 
-        <div class="status-message"
-             id="statusMessage"
-             aria-live="polite">
-          Please wait while your download is being prepared.
+        <div
+          class="status-message"
+          id="statusMessage"
+          aria-live="polite">
+
+          Your information will be used for event registration.
+
         </div>
 
-      </div>
+      </form>
 
     </div>
 
-  </main>
+  </div>
+
+</main>
 
 
-  <!-- FOOTER -->
+<!-- FOOTER -->
 
-  <footer>
+<footer>
 
-    <div class="footer-slogan">
-      <span class="ar">الإستثمار في المستقبل</span>
-      <span class="en">Investing in the Future</span>
-    </div>
+  <div class="footer-slogan">
+    <span class="ar">الإستثمار في المستقبل</span>
+    <span class="en">Investing in the Future</span>
+  </div>
 
-    <div class="hashtag">
-      #APEX2026
-    </div>
+  <div class="hashtag">
+    #APEX2026
+  </div>
 
-  </footer>
-
-
-  <!-- QR CODE LIBRARY -->
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-  <!-- PDF LIBRARY -->
-
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</footer>
 
 
-  <!-- BADGE GENERATION SCRIPT -->
+<!-- QR LIBRARY -->
 
-  <script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-    document.addEventListener("DOMContentLoaded", async function () {
+<!-- PDF LIBRARY -->
 
-      const downloadBtn = document.getElementById("downloadBtn");
-      const statusMessage = document.getElementById("statusMessage");
-
-      // Hidden QR container. It is never displayed to visitors.
-
-      const qrContainer = document.createElement("div");
-
-      qrContainer.style.position = "fixed";
-      qrContainer.style.left = "-10000px";
-      qrContainer.style.top = "0";
-
-      document.body.appendChild(qrContainer);
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 
-      // Generate a unique participant code
+<!-- REGISTRATION & PDF GENERATION -->
 
-      const randomPart = Math.random()
+<script>
+
+
+/* ==========================================
+   APEX 2026
+   REGISTRATION + GOOGLE SHEETS + QR + PDF
+========================================== */
+
+
+// 1. GOOGLE APPS SCRIPT CONNECTION
+
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyRKLW6go8Zl-9cY11wOvaqrU3kSdnU6_lZCY1ILzSArxo2DgdvwYg0Sj8fSDP0CQ9a/exec";
+
+
+// 2. FORM ELEMENTS
+
+const form = document.getElementById("registrationForm");
+
+const submitBtn = document.getElementById("submitBtn");
+
+const statusMessage = document.getElementById("statusMessage");
+
+let isSubmitting = false;
+let isSubmitted = false;
+
+
+// 3. GENERATE UNIQUE REGISTRATION ID
+
+function createUniqueID() {
+
+    const randomPart = Math.random()
         .toString(36)
         .substring(2, 7)
         .toUpperCase();
 
-      const timePart = Date.now()
+    const timePart = Date.now()
         .toString(36)
         .slice(-4)
         .toUpperCase();
 
-      const uniqueId = `APEX26-${randomPart}${timePart}`;
+    return `APEX26-${randomPart}${timePart}`;
+}
 
-      let badgeReady = false;
 
+// 4. GENERATE QR CODE
 
-      // Wait for QR Code canvas
+function createQRCode(uniqueID) {
 
-      function waitForQrCanvas() {
+    return new Promise((resolve, reject) => {
 
-        return new Promise((resolve, reject) => {
+        if (typeof QRCode === "undefined") {
+            reject(new Error("QR Code library failed to load."));
+            return;
+        }
 
-          let attempts = 0;
+        const container = document.createElement("div");
 
-          const check = () => {
+        container.style.position = "fixed";
+        container.style.left = "-10000px";
+        container.style.top = "0";
 
-            const qrCanvas = qrContainer.querySelector("canvas");
+        document.body.appendChild(container);
 
-            if (qrCanvas && qrCanvas.width > 0 && qrCanvas.height > 0) {
-              resolve(qrCanvas);
-              return;
+        new QRCode(container, {
+            text: uniqueID,
+            width: 600,
+            height: 600,
+            colorDark: "#0b1829",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        let attempts = 0;
+
+        function check() {
+
+            const canvas = container.querySelector("canvas");
+
+            if (canvas && canvas.width > 0) {
+
+                resolve({
+                    canvas: canvas,
+                    container: container
+                });
+
+                return;
             }
 
             if (++attempts > 120) {
-              reject(new Error("QR code generation timed out."));
-              return;
+
+                container.remove();
+
+                reject(new Error("QR Code generation timed out."));
+
+                return;
             }
 
             requestAnimationFrame(check);
-
-          };
-
-          check();
-
-        });
-
-      }
-
-
-      try {
-
-        // Check libraries
-
-        if (typeof QRCode === "undefined") {
-          throw new Error("QR code library could not be loaded.");
         }
 
-        if (!window.PDFLib || !window.PDFLib.PDFDocument) {
-          throw new Error("PDF library could not be loaded.");
-        }
+        check();
 
+    });
+}
 
-        // Generate QR Code
 
-        new QRCode(qrContainer, {
+// 5. SEND PARTICIPANT DATA TO GOOGLE SHEETS
 
-          text: uniqueId,
+async function saveParticipant(data) {
 
-          width: 600,
-          height: 600,
+    const body = new URLSearchParams();
 
-          colorDark: "#0b1829",
-          colorLight: "#ffffff",
+    body.append("registrationID", data.registrationID);
+    body.append("firstName", data.firstName);
+    body.append("lastName", data.lastName);
+    body.append("email", data.email);
+    body.append("phone", data.phone);
+    body.append("institution", data.institution);
+    body.append("category", data.category);
 
-          correctLevel: QRCode.CorrectLevel.H
+    await fetch(GOOGLE_SCRIPT_URL, {
 
-        });
+        method: "POST",
 
+        mode: "no-cors",
 
-        await waitForQrCanvas();
-
-        badgeReady = true;
-
-        downloadBtn.disabled = false;
-
-        downloadBtn.textContent = "Download Your Badge (PDF)";
-
-        statusMessage.textContent = "Your participant badge is ready.";
-
-
-      } catch (error) {
-
-        console.error("Badge preparation error:", error);
-
-        downloadBtn.textContent = "Unable to prepare badge";
-
-        statusMessage.textContent =
-          "Please refresh the page and try again.";
-
-      }
-
-
-      // DOWNLOAD PDF
-
-      downloadBtn.addEventListener("click", async function () {
-
-        if (!badgeReady) return;
-
-        downloadBtn.disabled = true;
-
-        downloadBtn.textContent = "Preparing PDF...";
-
-        statusMessage.textContent =
-          "Please wait while your PDF is being created.";
-
-
-        try {
-
-          // Load original PDF badge template
-
-          const response = await fetch("badge%20apex.pdf");
-
-          if (!response.ok) {
-            throw new Error(
-              "Could not load badge apex.pdf. Check that it is uploaded beside index.html."
-            );
-          }
-
-          const templateBytes = await response.arrayBuffer();
-
-          const pdfDoc = await PDFLib.PDFDocument.load(templateBytes);
-
-          const page = pdfDoc.getPages()[0];
-
-          const pageSize = page.getSize();
-
-
-          // Get QR Code image
-
-          const qrCanvas = qrContainer.querySelector("canvas");
-
-          const qrDataUrl = qrCanvas.toDataURL("image/png");
-
-          const qrImageBytes = await fetch(qrDataUrl)
-            .then(response => response.arrayBuffer());
-
-          const qrImage = await pdfDoc.embedPng(qrImageBytes);
-
-
-          // QR position in the original badge PDF
-
-          const qrBox = {
-            x: 145.5,
-            y: pageSize.height - 334,
-            width: 128.5,
-            height: 128.5
-          };
-
-
-          // Insert QR Code into the empty square
-
-          page.drawImage(qrImage, {
-
-            x: qrBox.x + 2,
-            y: qrBox.y + 2,
-
-            width: qrBox.width - 4,
-            height: qrBox.height - 4
-
-          });
-
-
-          // Save final PDF
-
-          const finalPdfBytes = await pdfDoc.save();
-
-          const blob = new Blob(
-            [finalPdfBytes],
-            { type: "application/pdf" }
-          );
-
-          const url = URL.createObjectURL(blob);
-
-
-          // Download PDF file
-
-          const link = document.createElement("a");
-
-          link.href = url;
-
-          link.download = `APEX-2026-Badge-${uniqueId}.pdf`;
-
-          document.body.appendChild(link);
-
-          link.click();
-
-          link.remove();
-
-          URL.revokeObjectURL(url);
-
-
-          statusMessage.textContent =
-            "Your PDF badge has been downloaded successfully.";
-
-
-        } catch (error) {
-
-          console.error("PDF download error:", error);
-
-          statusMessage.textContent =
-            error.message ||
-            "Unable to download the PDF. Please try again.";
-
-        } finally {
-
-          downloadBtn.disabled = false;
-
-          downloadBtn.textContent = "Download Your Badge (PDF)";
-
-        }
-
-      });
+        body: body
 
     });
 
-  </script>
+}
+
+
+// 6. GENERATE PDF BADGE
+
+async function generateBadge(data, uniqueID) {
+
+    if (!window.PDFLib) {
+        throw new Error("PDF library failed to load.");
+    }
+
+    const response = await fetch("badge%20apex.pdf");
+
+    if (!response.ok) {
+
+        throw new Error(
+            "Could not find badge apex.pdf. Check the file location."
+        );
+
+    }
+
+    const templateBytes = await response.arrayBuffer();
+
+    const pdfDoc = await PDFLib.PDFDocument.load(templateBytes);
+
+    const page = pdfDoc.getPages()[0];
+
+    const pageSize = page.getSize();
+
+
+    // GENERATE QR CODE
+
+    const qrResult = await createQRCode(uniqueID);
+
+    try {
+
+        const qrDataURL = qrResult.canvas.toDataURL("image/png");
+
+        const qrBytes = await fetch(qrDataURL)
+            .then(response => response.arrayBuffer());
+
+        const qrImage = await pdfDoc.embedPng(qrBytes);
+
+
+        // QR CODE POSITION
+
+        const qrSize = 124.5;
+
+        const qrX = (pageSize.width - qrSize) / 2;
+
+        const qrY = pageSize.height - 334;
+
+
+        page.drawImage(qrImage, {
+
+            x: qrX,
+            y: qrY,
+            width: qrSize,
+            height: qrSize
+
+        });
+
+
+        // PARTICIPANT NAME
+
+        const font = await pdfDoc.embedFont(
+            PDFLib.StandardFonts.HelveticaBold
+        );
+
+        const fullName = `${data.firstName} ${data.lastName}`;
+
+        let fontSize = 10;
+
+        while (
+            font.widthOfTextAtSize(fullName, fontSize) >
+            pageSize.width - 50 &&
+            fontSize > 7
+        ) {
+
+            fontSize -= 0.5;
+
+        }
+
+        const nameWidth = font.widthOfTextAtSize(
+            fullName,
+            fontSize
+        );
+
+        page.drawText(fullName, {
+
+            x: (pageSize.width - nameWidth) / 2,
+
+            y: pageSize.height - 350,
+
+            size: fontSize,
+
+            font: font,
+
+            color: PDFLib.rgb(0.04, 0.10, 0.16)
+
+        });
+
+
+        // SAVE PDF
+
+        const pdfBytes = await pdfDoc.save();
+
+        return new Blob(
+            [pdfBytes],
+            { type: "application/pdf" }
+        );
+
+    } finally {
+
+        qrResult.container.remove();
+
+    }
+
+}
+
+
+// 7. DOWNLOAD PDF
+
+function downloadPDF(blob, uniqueID) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = `APEX-2026-Badge-${uniqueID}.pdf`;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+}
+
+
+// 8. FORM SUBMISSION
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    // Prevent repeated submissions
+
+    if (isSubmitting || isSubmitted) {
+        return;
+    }
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    isSubmitting = true;
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "Processing Registration...";
+
+    statusMessage.textContent =
+        "Please wait while your registration is being processed.";
+
+
+    // GET PARTICIPANT INFORMATION
+
+    const data = {
+
+        firstName: document.getElementById("firstName").value.trim(),
+
+        lastName: document.getElementById("lastName").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        institution: document.getElementById("institution").value.trim(),
+
+        category: document.getElementById("category").value
+
+    };
+
+
+    // GENERATE UNIQUE ID
+
+    const uniqueID = createUniqueID();
+
+
+    try {
+
+        // STEP 1: SAVE DATA TO GOOGLE SHEETS
+
+        await saveParticipant({
+
+            ...data,
+
+            registrationID: uniqueID
+
+        });
+
+
+        // STEP 2: GENERATE PARTICIPANT BADGE
+
+        const pdfBlob = await generateBadge(data, uniqueID);
+
+
+        // STEP 3: DOWNLOAD BADGE
+
+        downloadPDF(pdfBlob, uniqueID);
+
+
+        // STEP 4: CONFIRM REGISTRATION
+
+        isSubmitted = true;
+
+        statusMessage.textContent =
+            `Registration completed! Your ID is ${uniqueID}. Your badge has been downloaded.`;
+
+
+        submitBtn.textContent = "Registration Completed";
+
+        // Keep the completed form locked
+
+        form.querySelectorAll("input, select, button").forEach(element => {
+            element.disabled = true;
+        });
+
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        statusMessage.textContent =
+            error.message || "Something went wrong. Please try again.";
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent = "Register & Download Badge";
+
+    } finally {
+
+        isSubmitting = false;
+
+    }
+
+});
+
+
+</script>
 
 </body>
 </html>
